@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Dashboard - Pick a Card Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Sarabun', sans-serif;
+            background-color: #fbfbfa;
+            color: #37352f;
+        }
+        .notion-card {
+            background: white;
+            border: 1px solid #edece9;
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+        }
+        .notion-card:hover {
+            background-color: #f7f6f3;
+        }
+        .sidebar-item {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .sidebar-item:hover {
+            background-color: #efefed;
+        }
+        .sidebar-item.active {
+            background-color: #efefed;
+            font-weight: 600;
+        }
+        .checkbox-custom:checked + label {
+            text-decoration: line-through;
+            color: #a1a1a1;
+        }
+        .ai-loading {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        .pill-button {
+            transition: all 0.2s;
+            border: 1px solid #edece9;
+        }
+        .pill-button:hover {
+            border-color: #a78bfa;
+            color: #7c3aed;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background-color: #edece9;
+            border: 1px solid #edece9;
+        }
+        .calendar-day {
+            background: white;
+            min-height: 100px;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-[#f7f6f3] border-r border-[#edece9] hidden md:flex flex-col p-4">
+        <div class="flex items-center gap-2 mb-8 px-2">
+            <div class="w-8 h-8 bg-yellow-400 rounded-lg flex items-center justify-center text-white font-bold">L8</div>
+            <span class="font-semibold text-sm">Lemon8 Creator</span>
+        </div>
+        
+        <nav class="space-y-1" id="main-nav">
+            <div onclick="showPage('dashboard')" id="nav-dashboard" class="sidebar-item p-2 rounded text-sm flex items-center gap-2 active">
+                <span>🏠</span> Dashboard
+            </div>
+            <div onclick="showPage('ai-assistant')" id="nav-ai-assistant" class="sidebar-item p-2 rounded text-sm flex items-center gap-2">
+                <span>✨</span> AI Assistant
+            </div>
+            <div onclick="showPage('calendar')" id="nav-calendar" class="sidebar-item p-2 rounded text-sm flex items-center gap-2">
+                <span>📅</span> Content Calendar
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-12">
+        <div class="max-w-4xl mx-auto">
+            
+            <!-- Page: Dashboard -->
+            <div id="page-dashboard">
+                <header class="mb-10">
+                    <div class="text-6xl mb-4 text-purple-500">🔮</div>
+                    <h1 class="text-4xl font-bold mb-2">Welcome Back!</h1>
+                    <p class="text-gray-500">วันนี้พร้อมจะส่งพลังงานดีๆ ผ่านไพ่ทาโรต์แล้วหรือยัง?</p>
+                </header>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <section>
+                            <h2 class="font-semibold text-lg mb-4 flex items-center gap-2">
+                                <span>✅</span> สิ่งที่ต้องทำวันนี้ (Ready-to-use)
+                            </h2>
+                            <div class="space-y-2 notion-card p-4">
+                                <div class="flex items-center gap-3 p-2 group hover:bg-gray-50 rounded">
+                                    <input type="checkbox" id="task1" class="checkbox-custom w-4 h-4 accent-purple-600 cursor-pointer">
+                                    <label for="task1" class="text-sm cursor-pointer">สับไพ่และเลือกกองไพ่ด้วยตัวเอง (รับพลังงานสดใหม่)</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 group hover:bg-gray-50 rounded">
+                                    <input type="checkbox" id="task2" class="checkbox-custom w-4 h-4 accent-purple-600 cursor-pointer">
+                                    <label for="task2" class="text-sm cursor-pointer">จดบันทึก Keyword แรกที่แวบเข้ามาในหัว (Intuition)</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 group hover:bg-gray-50 rounded">
+                                    <input type="checkbox" id="task3" class="checkbox-custom w-4 h-4 accent-purple-600 cursor-pointer">
+                                    <label for="task3" class="text-sm cursor-pointer">เขียน Prompt เพื่อสร้างภาพตัวแทนกองไพ่ใน AI</label>
+                                </div>
+                                <div class="flex items-center gap-3 p-2 group hover:bg-gray-50 rounded">
+                                    <input type="checkbox" id="task4" class="checkbox-custom w-4 h-4 accent-purple-600 cursor-pointer">
+                                    <label for="task4" class="text-sm cursor-pointer">ตกแต่งหน้าปกด้วย Canva Stickers ให้ดูละมุน</label>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="notion-card p-5 bg-purple-50/50">
+                            <h3 class="font-semibold text-sm mb-2 text-purple-800">🌟 สถิติล่าสุด</h3>
+                            <p class="text-xs text-purple-700">คอนเทนต์เดือนนี้: 4 โพสต์</p>
+                            <p class="text-xs text-purple-700">พลังงานวันนี้: เต็มเปี่ยม ✨</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: AI Assistant -->
+            <div id="page-ai-assistant" class="hidden">
+                <header class="mb-10">
+                    <div class="text-6xl mb-4">✨</div>
+                    <h1 class="text-4xl font-bold mb-2">Gemini AI Assistant</h1>
+                    <p class="text-gray-500">ผู้ช่วยส่วนตัวในการออกแบบคำทำนายและภาพตัวแทน</p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Tool: Content Idea & Card -->
+                    <div class="space-y-6">
+                        <div class="notion-card p-6">
+                            <h3 class="font-bold text-lg mb-4 flex items-center gap-2">🔮 ตีความ & ไอเดีย</h3>
+                            <div class="space-y-4">
+                                <button id="generateIdeaBtn" class="w-full text-left p-3 border border-purple-100 rounded-lg text-sm hover:bg-purple-50 transition-colors">
+                                    💡 สุ่มหัวข้อ Pick a Card ที่กำลังฮิต
+                                </button>
+                                <div id="ideaOutput" class="text-xs p-3 bg-gray-50 rounded-lg hidden border border-dashed border-purple-200"></div>
+                                
+                                <hr class="border-gray-100">
+                                
+                                <div class="space-y-2">
+                                    <label class="text-xs font-bold text-gray-400">ชื่อไพ่ที่ต้องการคำแนะนำ</label>
+                                    <div class="flex gap-2">
+                                        <input type="text" id="cardNameInput" placeholder="เช่น The Moon..." class="flex-1 text-sm p-2 border border-gray-200 rounded-md outline-none">
+                                        <button id="interpretBtn" class="bg-purple-600 text-white px-4 py-2 rounded-md text-sm hover:bg-purple-700">ตีความ</button>
+                                    </div>
+                                    <div id="interpretOutput" class="text-xs p-3 bg-gray-50 rounded-lg hidden max-h-40 overflow-y-auto"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tool: Image Prompt Helper -->
+                        <div class="notion-card p-6 border-l-4 border-yellow-400">
+                            <h3 class="font-bold text-lg mb-4 flex items-center gap-2">🎨 AI Image Prompt Helper</h3>
+                            <p class="text-xs text-gray-500 mb-3">ช่วยร่าง Prompt สำหรับไปเจนภาพตัวแทนกองไพ่ (เช่น Midjourney/DALL-E)</p>
+                            <input type="text" id="imageSubject" placeholder="เช่น แมวดำในสวนดอกไม้..." class="w-full text-sm p-2 border border-gray-200 rounded-md mb-2 outline-none">
+                            <button id="generatePromptBtn" class="w-full bg-yellow-400 text-yellow-900 font-bold py-2 rounded-md text-xs hover:bg-yellow-500">
+                                ✨ สร้าง Prompt ภาษาอังกฤษ
+                            </button>
+                            <div id="promptOutput" class="mt-3 text-[11px] p-2 bg-yellow-50 rounded border border-yellow-100 hidden italic"></div>
+                        </div>
+                    </div>
+
+                    <!-- Tool: Caption Drafter -->
+                    <div class="notion-card p-6">
+                        <h3 class="font-bold text-lg mb-4 flex items-center gap-2">✍️ Lemon8 Caption Drafter</h3>
+                        <textarea id="captionContext" placeholder="วันนี้อยากเขียนเรื่องอะไร..." class="w-full text-sm p-3 border border-gray-200 rounded-lg h-48 mb-3 outline-none"></textarea>
+                        <button id="draftCaptionBtn" class="w-full bg-black text-white py-3 rounded-lg text-sm font-bold hover:bg-gray-800">
+                            ✨ ร่างแคปชันให้น่ารักแบบคนเขียนเอง
+                        </button>
+                        <div id="captionOutput" class="mt-4 text-xs p-3 bg-gray-50 rounded-lg hidden whitespace-pre-line border border-gray-100"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Calendar -->
+            <div id="page-calendar" class="hidden">
+                <header class="mb-10">
+                    <div class="text-6xl mb-4">📅</div>
+                    <h1 class="text-4xl font-bold mb-2">Content Calendar</h1>
+                    <p class="text-gray-500">วางแผนการลงโพสต์ล่วงหน้า เพื่อความสม่ำเสมอ</p>
+                </header>
+
+                <div class="notion-card overflow-hidden">
+                    <div class="bg-[#f7f6f3] p-4 border-b border-[#edece9] flex justify-between items-center">
+                        <span class="font-bold text-sm">December 2025</span>
+                        <div class="flex gap-2">
+                            <button class="p-1 hover:bg-gray-200 rounded text-xs">Today</button>
+                            <button class="p-1 hover:bg-gray-200 rounded text-xs">◀</button>
+                            <button class="p-1 hover:bg-gray-200 rounded text-xs">▶</button>
+                        </div>
+                    </div>
+                    <div class="calendar-grid">
+                        <!-- Header Days -->
+                        <div class="bg-[#f7f6f3] p-2 text-[10px] font-bold text-gray-400 text-center">SUN</div>
+                        <div class="bg-[#f7f6f3] p-2 text-[10px] font-bold text-gray-400 text-center">MON</div>
+                        <div class="bg-[#f7f6f3] p-2 text-[10px] font-bold text-gray-400 text-center">TUE</div>
+                        <div class="bg-[#f7f6f3] p-2 text-[10px] font-bold text-gray-400 text-center">WED</div>
+                        <div class="bg-[#f7f6f3] p-2 text-[10px] font-bold text-gray-400 text-center">THU</div>
+                        <div class="bg-[#f7f6f3] p-2 text-[10px] font-bold text-gray-400 text-center">FRI</div>
+                        <div class="bg-[#f7f6f3] p-2 text-[10px] font-bold text-gray-400 text-center">SAT</div>
+
+                        <!-- Example Days -->
+                        <div class="calendar-day opacity-40">24</div>
+                        <div class="calendar-day opacity-40">25</div>
+                        <div class="calendar-day opacity-40">26</div>
+                        <div class="calendar-day">
+                            <span class="text-xs">27</span>
+                            <div class="mt-1 bg-purple-100 text-purple-700 text-[9px] p-1 rounded font-bold">📍 New Post!</div>
+                        </div>
+                        <div class="calendar-day"><span class="text-xs">28</span></div>
+                        <div class="calendar-day"><span class="text-xs">29</span></div>
+                        <div class="calendar-day"><span class="text-xs">30</span></div>
+                        <!-- ... more days -->
+                        <div class="calendar-day"><span class="text-xs">1</span></div>
+                        <div class="calendar-day"><span class="text-xs">2</span></div>
+                        <div class="calendar-day bg-yellow-50">
+                            <span class="text-xs">3</span>
+                            <div class="mt-1 bg-yellow-200 text-yellow-800 text-[9px] p-1 rounded font-bold">📝 Draft ideas</div>
+                        </div>
+                        <div class="calendar-day"><span class="text-xs">4</span></div>
+                        <div class="calendar-day"><span class="text-xs">5</span></div>
+                        <div class="calendar-day"><span class="text-xs">6</span></div>
+                        <div class="calendar-day"><span class="text-xs">7</span></div>
+                    </div>
+                </div>
+                <p class="mt-6 text-xs text-gray-400">💡 การลงคอนเทนต์ช่วง 19:00 - 21:00 ใน Lemon8 มักจะได้ยอด Engagement สูงสุดนะ!</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const apiKey = ""; // จะถูกแทนที่ด้วย API Key จริงในสภาพแวดล้อมการทำงาน
+
+        // Page Navigation Logic
+        function showPage(pageId) {
+            // Hide all pages
+            ['dashboard', 'ai-assistant', 'calendar'].forEach(id => {
+                document.getElementById(`page-${id}`).classList.add('hidden');
+                document.getElementById(`nav-${id}`).classList.remove('active');
+            });
+            // Show selected page
+            document.getElementById(`page-${pageId}`).classList.remove('hidden');
+            document.getElementById(`nav-${pageId}`).classList.add('active');
+        }
+
+        // Helper function for API calls with backoff
+        async function fetchGemini(prompt, systemPrompt = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API Error');
+                    const result = await response.json();
+                    return result.candidates?.[0]?.content?.parts?.[0]?.text || "ไม่พบข้อมูล";
+                } catch (error) {
+                    if (i === 4) return "ขออภัย เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่ภายหลัง";
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // AI Assistant Functions
+        document.getElementById('generateIdeaBtn').addEventListener('click', async () => {
+            const output = document.getElementById('ideaOutput');
+            output.classList.remove('hidden');
+            output.innerHTML = "✨ กำลังคิดไอเดียเก๋ๆ...";
+            output.classList.add('ai-loading');
+
+            const prompt = "ขอ 3 หัวข้อ Pick a Card สำหรับโพสต์บน Lemon8 เน้นความรักและการพัฒนาตัวเอง ภาษาวัยรุ่น";
+            const response = await fetchGemini(prompt, "คุณเป็นที่ปรึกษาคอนเทนต์สายมู");
+            output.innerHTML = response;
+            output.classList.remove('ai-loading');
+        });
+
+        document.getElementById('interpretBtn').addEventListener('click', async () => {
+            const input = document.getElementById('cardNameInput').value;
+            if (!input) return;
+            const output = document.getElementById('interpretOutput');
+            output.classList.remove('hidden');
+            output.innerHTML = "✨ กำลังสื่อสารกับไพ่...";
+            output.classList.add('ai-loading');
+
+            const prompt = `ช่วยตีความไพ่ ${input} ในมุมมองบวกๆ สำหรับลง Pick a Card`;
+            const response = await fetchGemini(prompt, "คุณเป็นนักอ่านไพ่สาย Healing");
+            output.innerHTML = response;
+            output.classList.remove('ai-loading');
+        });
+
+        document.getElementById('generatePromptBtn').addEventListener('click', async () => {
+            const input = document.getElementById('imageSubject').value;
+            if (!input) return;
+            const output = document.getElementById('promptOutput');
+            output.classList.remove('hidden');
+            output.innerHTML = "✨ กำลังสร้าง Prompt...";
+            output.classList.add('ai-loading');
+
+            const prompt = `เขียน Image Prompt ภาษาอังกฤษสำหรับ ${input} ในสไตล์ 3D cute, soft lighting, pastel color, high detail, aesthetic สำหรับเป็นตัวแทนกองไพ่`;
+            const response = await fetchGemini(prompt, "คุณเป็นผู้เชี่ยวชาญด้าน AI Art Prompt");
+            output.innerHTML = response;
+            output.classList.remove('ai-loading');
+        });
+
+        document.getElementById('draftCaptionBtn').addEventListener('click', async () => {
+            const context = document.getElementById('captionContext').value;
+            if (!context) return;
+            const output = document.getElementById('captionOutput');
+            output.classList.remove('hidden');
+            output.innerHTML = "✨ กำลังร่างแคปชัน...";
+            output.classList.add('ai-loading');
+
+            const prompt = `ร่างแคปชัน Lemon8 จากเนื้อหา: ${context} โดยเน้นความรู้สึกจากใจคนเขียน (Personal Voice) และใส่แฮชแท็ก 5 อัน`;
+            const response = await fetchGemini(prompt, "คุณเป็น Copywriter สายคอนเทนต์ดวง");
+            output.innerHTML = response;
+            output.classList.remove('ai-loading');
+        });
+    </script>
+</body>
+</html>
